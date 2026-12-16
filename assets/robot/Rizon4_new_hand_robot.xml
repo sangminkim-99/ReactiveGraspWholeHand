@@ -1,0 +1,269 @@
+<mujoco model="Rizon4_new_hand">
+  <compiler angle="radian" />
+
+  <!-- Flexiv Rizon 4 (7-DoF) arm + Robotis HX5-D20 (20-DoF) 5-finger hand. -->
+
+  <!-- Contact defaults for hand collision meshes (priority=1 ensures consistent
+       hand-object contact friction and compliance across all object meshes). -->
+  <default>
+    <default class="contact">
+      <geom conaffinity="1" contype="1" condim="6" priority="1"
+            friction="1.0 0.05 0.0002" solimp="0.95 0.99 0.001 0.5 2" solref="0.005 1" />
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="link0" file="Rizon4/visual/link0.obj" />
+    <mesh name="link1" file="Rizon4/visual/link1.obj" />
+    <mesh name="ring" file="Rizon4/visual/ring.obj" scale="0.062 0.062 0.002" />
+    <mesh name="link2" file="Rizon4/visual/link2.obj" />
+    <mesh name="link3" file="Rizon4/visual/link3.obj" />
+    <mesh name="ring1" content_type="model/obj" file="Rizon4/visual/ring.obj" scale="0.051 0.051 0.002" />
+    <mesh name="link4" file="Rizon4/visual/link4.obj" />
+    <mesh name="link5" file="Rizon4/visual/link5.obj" />
+    <mesh name="link6" file="Rizon4/visual/link6.obj" />
+    <mesh name="link7" file="Rizon4/visual/link7.obj" />
+    <mesh name="robotis_hand_mount" file="Rizon4/visual/robotis_hand_mount.STL" scale="0.001 0.001 0.001" />
+    <!-- Finger joint dynamics (armature/damping/frictionloss) mirror the working
+         BRL hand scene's XM335 class. The armature is ESSENTIAL: the controller's
+         "default"/reaching states drive the fingers with a kp=0 velocity-only law
+         that has no positioning authority without rotor inertia — with armature=0
+         the fingers either stall ~1 rad short (high damping) or the sim diverges
+         (low damping). See the finger <joint> below. -->
+    <!-- New hand meshes (rh_5_right_2) -->
+    <mesh name="rh_5_base_unit" file="robotis5f/meshes/rh_5_right_2/rh_5_base_unit.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_thumb_mcp" file="robotis5f/meshes/rh_5_right_2/rh_5_thumb_mcp.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_thumb_mcp2" file="robotis5f/meshes/rh_5_right_2/rh_5_thumb_mcp2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_thumb_ip" file="robotis5f/meshes/rh_5_right_2/rh_5_thumb_ip.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_thumb_tip" file="robotis5f/meshes/rh_5_right_2/rh_5_thumb_tip.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_finger_mcp" file="robotis5f/meshes/rh_5_right_2/rh_5_finger_mcp.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_finger_pip" file="robotis5f/meshes/rh_5_right_2/rh_5_finger_pip.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_finger_dip" file="robotis5f/meshes/rh_5_right_2/rh_5_finger_dip.stl" scale="0.001 0.001 0.001" />
+    <mesh name="rh_5_finger_tip" file="robotis5f/meshes/rh_5_right_2/rh_5_finger_tip.stl" scale="0.001 0.001 0.001" />
+  </asset>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="0 -0.0008 0.0883" quat="0.70706 0.00812177 -0.00812177 0.70706" mass="3.863" diaginertia="0.0190046 0.0188 0.0102954" />
+      <geom name="shell" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link0" />
+      <geom name="convex_mesh" type="mesh" mesh="link0" />
+      <body name="link1" pos="0 0 0.155" quat="0 0 0 1">
+        <inertial pos="0.0002 0.004 0.1451" quat="0.997437 0.0257883 0.00388379 -0.0666253" mass="3.85" diaginertia="0.0308011 0.0307617 0.00763713" />
+        <joint name="joint1" pos="0 0 0" axis="0 0 1" range="-2.8798 2.8798" actuatorfrcrange="-123 123" damping="2.0" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link1" />
+        <geom name="ring" pos="0 0 -0.0025" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring" />
+        <geom type="mesh" class="contact" mesh="link1" />
+        <body name="link2" pos="0 0.03 0.21">
+          <inertial pos="0 0.0356 0.0946" quat="0.706902 -0.00321505 -5.75059e-05 0.707304" mass="2.904" diaginertia="0.0263004 0.0255005 0.00389909" />
+          <joint name="joint2" pos="0 0 0" axis="0 1 0" range="-2.3562 2.3562" actuatorfrcrange="-123 123" damping="2.0" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link2" />
+          <geom pos="0 -0.0025 0" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring" />
+          <geom type="mesh" class="contact" mesh="link2" />
+          <body name="link3" pos="0 0.035 0.205">
+            <inertial pos="-0.0123 -0.0021 0.1368" quat="0.989402 -0.0195317 0.0719694 0.124588" mass="2.381" diaginertia="0.0146559 0.0138871 0.00365703" />
+            <joint name="joint3" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-64 64" damping="2.0" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link3" />
+            <geom pos="0 0 -0.0025" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring1" />
+            <geom type="mesh" class="contact" mesh="link3" />
+            <body name="link4" pos="-0.02 -0.03 0.19" quat="0 0 0 1">
+              <inertial pos="-0.0129 0.0309 0.1047" quat="0.849541 -0.00479186 0.0620078 0.523843" mass="2.381" diaginertia="0.0189988 0.0184514 0.0026498" />
+              <joint name="joint4" pos="0 0 0" axis="0 1 0" range="-1.9548 2.7751" actuatorfrcrange="-64 64" damping="2.0" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link4" />
+              <geom pos="0 -0.0025 0" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring1" />
+              <geom type="mesh" class="contact" mesh="link4" />
+              <body name="link5" pos="-0.02 0.025 0.195" quat="0 0 0 1">
+                <inertial pos="0.0003 0.0024 0.1365" quat="0.999554 0.0298528 0 0" mass="2.336" diaginertia="0.0144 0.0136359 0.00356413" />
+                <joint name="joint5" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-39 39" damping="2.0" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link5" />
+                <geom pos="0 0 -0.0025" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring1" />
+                <geom type="mesh" class="contact" mesh="link5" />
+                <body name="link6" pos="0 0.03 0.19">
+                  <inertial pos="0.0193 0.0595 0.0726" quat="0.86397 0.08091 -0.156613 0.47168" mass="2.251" diaginertia="0.00994711 0.00825338 0.00329951" />
+                  <joint name="joint6" pos="0 0 0" axis="0 1 0" range="-1.4835 4.6251" actuatorfrcrange="-39 39" damping="2.0" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link6" />
+                  <geom pos="0 -0.0025 0" quat="0.707107 0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring1" />
+                  <geom type="mesh" class="contact" mesh="link6" />
+                  <body name="link7" pos="-0.015 0.073 0.11" quat="0.707107 0 -0.707107 0">
+                    <inertial pos="0.0003 0.0008 0.025" mass="0.774" diaginertia="0.001 0.001 0.0009" />
+                    <joint name="joint7" pos="0 0 0" axis="0 0 1" range="-3.0543 3.0543" actuatorfrcrange="-39 39" damping="2.0" />
+                    <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="link7" />
+                    <geom pos="0 0 -0.0025" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="ring1" />
+                    <geom type="mesh" class="contact" mesh="link7" />
+                    <body name="flange" pos="0 0 0.081" quat="0 0 0 1">
+                      <body name="hand_mount" pos="0.0315 0.0554 0" quat="4.63268e-05 0 0 1">
+                        <inertial pos="0.0315 0.0554 0.012" quat="0.5 0.5 -0.5 0.5" mass="0.15" diaginertia="9.61e-05 5.53e-05 5.53e-05" />
+                        <geom name="mount" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="robotis_hand_mount" />
+                        <geom type="mesh" class="contact" mesh="robotis_hand_mount" />
+
+                        <!-- ================= NEW HAND (hx5_d20 kinematics) ================= -->
+                        <body name="palm" pos="0.0313 0.0555 0.017">
+                          <inertial pos="-0.00167319 0.00129089 0.0608552" quat="0.991305 -0.131278 0.00848669 -0.00274655" mass="0.353062" diaginertia="0.000593808 0.000390608 0.000310076" />
+                          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_base_unit" />
+                          <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_base_unit" />
+
+                          <!-- Thumb -->
+                          <body name="finger_r_link_1_thumb1" pos="-0.0125 0.03493 0.04475">
+                            <inertial pos="0.0238075 0.00131524 0.000460355" quat="-0.0390818 0.710447 -0.167055 0.682518" mass="0.0408685" diaginertia="9.68511e-06 9.63742e-06 2.64401e-06" />
+                            <joint name="a08_finger_r_joint_1_thumb1" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_mcp" />
+                            <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_mcp" />
+                            <body name="finger_r_link_1_thumb2" pos="0.039 0 0">
+                              <inertial pos="-0.000356679 0.0139993 0.000359207" quat="0.683782 0.609651 -0.178828 0.358872" mass="0.0117606" diaginertia="1.32233e-06 1.30391e-06 1.03421e-06" />
+                              <joint name="a09_finger_r_joint_1_thumb2" pos="0 0 0" axis="0 0 1" range="-2.7 0" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_mcp2" />
+                              <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_mcp2" />
+                              <body name="finger_r_link_1_thumb3" pos="0 0.028 0">
+                                <inertial pos="-0.000101462 0.0113435 4.08055e-06" quat="0.489706 0.509394 -0.490285 0.510223" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                                <joint name="a10_finger_r_joint_1_thumb3" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_ip" />
+                                <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_ip" />
+                                <body name="finger_r_link_1_thumb4" pos="0 0.0355 0">
+                                  <inertial pos="6.6605e-05 0.0168245 0.000223985" quat="0.489485 0.506708 -0.51093 0.492547" mass="0.0438752" diaginertia="1.1354e-05 1.11607e-05 2.79709e-06" />
+                                  <joint name="a11_finger_r_joint_1_thumb4" pos="0 0 0" axis="1 0 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_tip" />
+                                  <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_thumb_tip" />
+                                  <site name="finger_r_link_1_thumb4" pos="0.0 0.04 0.009" size="0.012" type="sphere" rgba="1 0 0 0.3" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+
+                          <!-- Index -->
+                          <body name="finger_r_link_2_index1" pos="-0.0015 0.03608 0.10275">
+                            <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06" />
+                            <joint name="a12_finger_r_joint_2_index1" pos="0 0 0" axis="1 0 0" range="-1.57 0.2" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <body name="finger_r_link_2_index2" pos="0.0165 0 0.0235">
+                              <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                              <joint name="a13_finger_r_joint_2_index2" pos="0 0 0" axis="0 1 0" range="0 2.3" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <body name="finger_r_link_2_index3" pos="0 0 0.0355">
+                                <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                                <joint name="a14_finger_r_joint_2_index3" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <body name="finger_r_link_2_index4" pos="0 0 0.0355">
+                                  <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06" />
+                                  <joint name="a15_finger_r_joint_2_index4" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <site name="finger_r_link_2_index4" pos="0.01 0 0.02425" size="0.012" type="sphere" rgba="1 0 0 0.3" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+
+                          <!-- Middle -->
+                          <body name="finger_r_link_3_middle1" pos="-0.0015 0.00908 0.11053">
+                            <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06" />
+                            <joint name="a16_finger_r_joint_3_middle1" pos="0 0 0" axis="1 0 0" range="-0.9 0.7" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <body name="finger_r_link_3_middle2" pos="0.0165 0 0.0235">
+                              <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                              <joint name="a17_finger_r_joint_3_middle2" pos="0 0 0" axis="0 1 0" range="0 2.3" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <body name="finger_r_link_3_middle3" pos="0 0 0.0355">
+                                <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                                <joint name="a18_finger_r_joint_3_middle3" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <body name="finger_r_link_3_middle4" pos="0 0 0.0355">
+                                  <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06" />
+                                  <joint name="a19_finger_r_joint_3_middle4" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <site name="finger_r_link_3_middle4" pos="0.01 0 0.02425" size="0.012" type="sphere" rgba="1 0 0 0.3" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+
+                          <!-- Ring -->
+                          <body name="finger_r_link_4_ring1" pos="-0.0015 -0.01792 0.10475">
+                            <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06" />
+                            <joint name="a20_finger_r_joint_4_ring1" pos="0 0 0" axis="1 0 0" range="-0.4 1.3" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <body name="finger_r_link_4_ring2" pos="0.0165 0 0.0235">
+                              <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                              <joint name="a21_finger_r_joint_4_ring2" pos="0 0 0" axis="0 1 0" range="0 2.3" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <body name="finger_r_link_4_ring3" pos="0 0 0.0355">
+                                <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                                <joint name="a22_finger_r_joint_4_ring3" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <body name="finger_r_link_4_ring4" pos="0 0 0.0355">
+                                  <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06" />
+                                  <joint name="a23_finger_r_joint_4_ring4" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <site name="finger_r_link_4_ring4" pos="0.01 0 0.02425" size="0.012" type="sphere" rgba="1 0 0 0.3" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+
+                          <!-- Pinky -->
+                          <body name="finger_r_link_5_little1" pos="-0.0015 -0.04492 0.08575">
+                            <inertial pos="0.0051934 -1.81631e-05 0.0211155" quat="0.567409 0.425612 0.423599 0.56344" mass="0.0388044" diaginertia="5.79224e-06 4.82203e-06 3.41556e-06" />
+                            <joint name="a24_finger_r_joint_5_little1" pos="0 0 0" axis="1 0 0" range="-0.2 1.9" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_mcp" />
+                            <body name="finger_r_link_5_little2" pos="0.0165 0 0.0235">
+                              <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                              <joint name="a25_finger_r_joint_5_little2" pos="0 0 0" axis="0 1 0" range="0 2.3" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_pip" />
+                              <body name="finger_r_link_5_little3" pos="0 0 0.0355">
+                                <inertial pos="4.08055e-06 0.000101462 0.0241565" quat="0.999803 0.019813 0.000125093 0.000704133" mass="0.0346897" diaginertia="5.40298e-06 5.04139e-06 2.25369e-06" />
+                                <joint name="a26_finger_r_joint_5_little3" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_dip" />
+                                <body name="finger_r_link_5_little4" pos="0 0 0.0355">
+                                  <inertial pos="0.000710251 0.000472384 0.0180986" quat="0.997106 0.0409408 0.0613191 -0.018508" mass="0.0136372" diaginertia="2.25027e-06 2.02542e-06 1.05421e-06" />
+                                  <joint name="a27_finger_r_joint_5_little4" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-1000 1000" armature="0.002418" damping="0.005" frictionloss="0.0" />
+                                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <geom type="mesh" class="contact" rgba="0.2 0.2 0.2 1" mesh="rh_5_finger_tip" />
+                                  <site name="finger_r_link_5_little4" pos="0.01 0 0.02425" size="0.012" type="sphere" rgba="1 0 0 0.3" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        <!-- =============== END NEW HAND =============== -->
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Fingertip contact sensors (touch + 3D force) on all five tips. Kept HERE
+       with the <site> defs (not in the scene wrappers) so the file is
+       self-contained: the visualizer's parse_touch_sites (which does NOT follow
+       <include>) can read both the <touch> names and the <site> poses from this
+       one file for the sensor-site overlay. -->
+  <sensor>
+    <touch name="thumb_touch"  site="finger_r_link_1_thumb4"/>
+    <touch name="index_touch"  site="finger_r_link_2_index4"/>
+    <touch name="middle_touch" site="finger_r_link_3_middle4"/>
+    <touch name="ring_touch"   site="finger_r_link_4_ring4"/>
+    <touch name="little_touch" site="finger_r_link_5_little4"/>
+    <force name="thumb_force"  site="finger_r_link_1_thumb4"/>
+    <force name="index_force"  site="finger_r_link_2_index4"/>
+    <force name="middle_force" site="finger_r_link_3_middle4"/>
+    <force name="ring_force"   site="finger_r_link_4_ring4"/>
+    <force name="little_force" site="finger_r_link_5_little4"/>
+  </sensor>
+</mujoco>

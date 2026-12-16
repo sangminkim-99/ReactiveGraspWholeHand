@@ -1,0 +1,155 @@
+robot:
+  scene_xml: assets/robot/scene.xml
+  urdf: assets/robot/urdf/rizon4_hx5_d20.urdf
+  hand_urdf: assets/robot/urdf/hx5_d20_hand.urdf
+  hand_mesh_dir: assets/robot/urdf
+  collision_spheres: assets/robot/hx5_d20_collision_spheres.yaml
+  num_arm_joints: 7
+  num_hand_joints: 20
+
+  default_q: [
+    -0.695009, -0.38, 0.648784, 1.722594, 1.303453, -0.033544, 1.123229,
+    0.0, -1.5, 0.1, 0.1,
+    -0.2, 0.5, 0.3, 0.2,
+    0.0, 0.5, 0.3, 0.2,
+    0.2, 0.5, 0.3, 0.2,
+    0.4, 0.5, 0.3, 0.2,
+  ]
+
+  close_reference_q_gripper: [
+    1.50, -1.27, 0.80, 0.80,
+    -0.20, 1.30, 1.00, 0.70,
+    0.00, 1.30, 1.00, 0.70,
+    0.20, 1.30, 1.00, 0.70,
+    0.40, 1.20, 1.00, 0.70,
+  ]
+
+  fingertip_pad_offsets:
+    thumb:  [0.0, 0.04, 0.01]
+    index:  [0.01, 0.0, 0.0242]
+    middle: [0.01, 0.0, 0.0242]
+    ring:   [0.01, 0.0, 0.0242]
+    little: [0.01, 0.0, 0.0242]
+
+sim:
+  sim_freq: 1000
+  ctrl_freq: 200
+  plan_freq: 100
+  table_surface_z: -0.030
+  workspace_2d: [[0.46, 0.60], [0.00, 0.10]]
+  default_spawn_xy: [0.54, 0.04]
+  object_density: 400.0
+  texture_size: [512, 512]
+  settle_time: 0.4
+
+reaching:
+  plan_horizon: 0.3
+  joint_limit_margin: 0.05
+  joint_velocity_limit: 2.0
+  grasp_feasibility_height_margin: 0.015
+  enable_object_collision_qp: true
+  collision_margin_to_object_qp: 0.01
+  enable_sqp_path_planning: true
+  sqp_num_samples: 48
+  sqp_traj_length: 20
+  sqp_via_length: 0.08
+  sqp_num_iterations: 3
+  collision_margin_to_object_sqp: 0.01
+  palm_margin_to_object_sqp: 0.035
+  sqp_table_margin: 0.015
+  enable_fingertip_orientation_cost: true
+
+  fingertip_linear_velocity_max: 0.50
+  fingertip_linear_velocity_eps: 0.10
+  fingertip_angular_velocity_max: 0.50
+  fingertip_angular_velocity_eps: 0.10
+  gripper_linear_velocity_max: 0.80
+  gripper_linear_velocity_eps: 0.10
+  palm_linear_velocity_max: 0.35
+  palm_linear_velocity_eps: 0.10
+  palm_angular_velocity_max: 1.20
+  palm_angular_velocity_eps: 0.10
+  null_space_arm_velocity_max: 0.10
+  null_space_arm_velocity_eps: 0.01
+
+  error_threshold_reaching_ft_position: 0.025
+  error_threshold_reaching_ft_orientation: 1.0
+  error_threshold_pregrasp_to_grasp_ft_position: 0.012
+  error_threshold_pregrasp_to_grasp_ft_orientation: 1.0
+  error_threshold_back_to_reaching_ft_position: 0.12
+  error_threshold_back_to_reaching_ft_orientation: 1.5
+  transition_time_closing_to_stable: 2.0
+  restart_cooldown_time: 2.0
+
+  use_contact_grasp_trigger: true
+  grasp_trigger_contact_dist_thr: 0.01
+  grasp_trigger_thumb_min_contacts: 1
+  grasp_trigger_other_min_contacts: 1
+  grasp_trigger_min_other_fingers: 2
+  grasp_trigger_hold_time: 0.15
+
+  lift_height: 0.12
+  lift_velocity_max: 0.15
+  lift_velocity_eps: 0.02
+
+  # Fallback top-down heuristic (used with --no-grasp-poses)
+  palm_align_standoff: 0.10
+  palm_to_top_clearance: 0.02
+  min_palm_height_above_table: 0.05
+  grasp_depth_below_palm: 0.05
+  close_depth_below_object_top: 0.045
+  min_fingertip_clearance_above_table: 0.01
+  palm_approach_local_axis: [1.0, 0.0, 0.0]
+  palm_closing_local_axis: [0.0, 0.0, 1.0]
+  closing_direction_mode: fixed
+  fixed_closing_dir_world: [0.0, 1.0, 0.0]
+  palm_local_offset: [-0.037, 0.008, -0.092]
+
+force_regulation:
+  contact_dist_thr: 0.01
+  max_contacts_per_link: 3
+  n_samples_per_link: 200
+  n_samples_palm: 500
+  udf_resolution: 128
+  udf_padding: 0.06
+  mu: 0.5
+  min_fn: 20.0
+  null_space_margin: 1.0
+  enable_torque_limit: true
+  enable_achievable_force: true
+  enable_gravity_compensation: false
+  torque_limit: 1.0
+  force_ramp_time: 0.8
+  force_quality_gate: true
+  force_residual_reject_thr: 3.0
+  cone_usage_reject_thr: 1.5
+  enable_finger_velocity_approach: true
+  approach_speed: 0.30
+  approach_eps: 0.10
+  approach_ik_damping: 0.001
+
+gains:
+  qd_alpha: 0.5
+  closing_arm_hold: true
+  grasp_hand_kd: 0.03
+  default_kp: [
+    200, 200, 200, 200, 100, 100, 35,
+    0.8, 0.8, 0.8, 0.8,
+    0.8, 0.8, 0.8, 0.8,
+    0.8, 0.8, 0.8, 0.8,
+    0.8, 0.8, 0.8, 0.8,
+    0.8, 0.8, 0.8, 0.8,
+  ]
+  default_kd: [
+    20, 20, 20, 20, 10, 10, 3.5,
+    0.04, 0.05, 0.05, 0.05,
+    0.04, 0.05, 0.05, 0.05,
+    0.04, 0.05, 0.05, 0.05,
+    0.04, 0.05, 0.05, 0.05,
+    0.04, 0.05, 0.05, 0.05,
+  ]
+
+baseline:
+  close_time: 1.2
+  close_kp: 1.2
+  close_kd: 0.05

@@ -1,0 +1,10 @@
+mujoco>=3.2.0
+numpy>=1.24.0
+scipy>=1.10.0
+osqp>=0.6.5
+warp-lang>=1.4.0
+trimesh>=4.0.0
+yourdfpy>=0.0.56
+pyyaml>=6.0
+opencv-python>=4.8.0
+pin>=2.7.0

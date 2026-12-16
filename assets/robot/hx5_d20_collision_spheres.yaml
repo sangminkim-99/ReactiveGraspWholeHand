@@ -1,0 +1,98 @@
+fingers:
+- name: thumb_2
+  link: finger_r_link_1_thumb2
+  radius: 0.01
+  offset: [0.0, 0.0, 0.0]
+- name: thumb_3
+  link: finger_r_link_1_thumb3
+  radius: 0.01
+  offset: [0.0, 0.015, 0.0]
+- name: thumb_4
+  link: finger_r_link_1_thumb4
+  radius: 0.011
+  offset: [0.0, 0.038, 0.002]
+- name: index_2
+  link: finger_r_link_2_index2
+  radius: 0.01
+  offset: [0.0, 0.0, 0.022]
+- name: index_3
+  link: finger_r_link_2_index3
+  radius: 0.01
+  offset: [0.0, 0.0, 0.023]
+- name: index_4
+  link: finger_r_link_2_index4
+  radius: 0.01
+  offset: [0.002, 0.0, 0.023]
+- name: middle_2
+  link: finger_r_link_3_middle2
+  radius: 0.01
+  offset: [0.0, 0.0, 0.022]
+- name: middle_3
+  link: finger_r_link_3_middle3
+  radius: 0.01
+  offset: [0.0, 0.0, 0.023]
+- name: middle_4
+  link: finger_r_link_3_middle4
+  radius: 0.01
+  offset: [0.002, 0.0, 0.023]
+- name: ring_2
+  link: finger_r_link_4_ring2
+  radius: 0.01
+  offset: [0.0, 0.0, 0.022]
+- name: ring_3
+  link: finger_r_link_4_ring3
+  radius: 0.01
+  offset: [0.0, 0.0, 0.023]
+- name: ring_4
+  link: finger_r_link_4_ring4
+  radius: 0.01
+  offset: [0.002, 0.0, 0.023]
+- name: little_2
+  link: finger_r_link_5_little2
+  radius: 0.01
+  offset: [0.0, 0.0, 0.022]
+- name: little_3
+  link: finger_r_link_5_little3
+  radius: 0.01
+  offset: [0.0, 0.0, 0.023]
+- name: little_4
+  link: finger_r_link_5_little4
+  radius: 0.01
+  offset: [0.002, 0.0, 0.023]
+palm:
+- name: palm_0
+  link: palm
+  radius: 0.02
+  offset: [0.0, -0.03, 0.02]
+- name: palm_1
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.0, 0.02]
+- name: palm_2
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.03, 0.02]
+- name: palm_3
+  link: palm
+  radius: 0.02
+  offset: [0.0, -0.03, 0.05]
+- name: palm_4
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.0, 0.05]
+- name: palm_5
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.03, 0.05]
+- name: palm_6
+  link: palm
+  radius: 0.02
+  offset: [0.0, -0.03, 0.08]
+- name: palm_7
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.0, 0.08]
+- name: palm_8
+  link: palm
+  radius: 0.02
+  offset: [0.0, 0.03, 0.08]
